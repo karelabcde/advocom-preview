@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vragenlijst Advocom — Bedrijvendokter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --primary: #1B3A5C;
+  --primary-dark: #0F2640;
+  --bordeaux: #7e313f;
+  --bordeaux-light: #9a4555;
+  --warm-gray: #8a8889;
+  --cream: #F8F6F3;
+  --text: #2D2D2D;
+  --text-light: #5a5a5a;
+  --white: #ffffff;
+  --border: #e0ddd8;
+  --success: #3a7d56;
+  --radius: 6px;
+  --shadow: 0 2px 12px rgba(27,58,92,0.06);
+  --shadow-lg: 0 8px 24px rgba(27,58,92,0.1);
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* HERO */
+.hero {
+  background: linear-gradient(135deg, #0a1628 0%, var(--primary-dark) 40%, var(--primary) 100%);
+  color: var(--white);
+  padding: 56px 0 64px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  top: 0; right: 0; bottom: 0; width: 40%;
+  background: url('https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=800&q=80') center/cover;
+  opacity: 0.07;
+}
+.hero-content {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  position: relative;
+  z-index: 1;
+}
+.hero-brand {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+  margin-bottom: 12px;
+}
+.hero h1 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 12px;
+  line-height: 1.2;
+}
+.hero-sub {
+  font-size: 1rem;
+  color: rgba(255,255,255,0.6);
+  font-weight: 300;
+}
+.hero-logo {
+  display: inline-block;
+  margin-top: 20px;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--white);
+  border: 1.5px solid rgba(255,255,255,0.3);
+  padding: 6px 20px;
+  border-radius: 4px;
+  letter-spacing: 0.08em;
+}
+
+/* CONTAINER */
+.container {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+/* INTRO */
+.intro-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 2rem;
+  margin-top: -2rem;
+  position: relative;
+  z-index: 2;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border);
+}
+.intro-card h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  color: var(--primary);
+  margin-bottom: 12px;
+}
+.intro-card p {
+  font-size: 0.92rem;
+  color: var(--text-light);
+  margin-bottom: 12px;
+  line-height: 1.7;
+}
+.badge {
+  display: inline-block;
+  background: var(--cream);
+  color: var(--primary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 20px;
+  margin-right: 8px;
+  margin-top: 8px;
+  border: 1px solid var(--border);
+}
+.notice {
+  margin-top: 16px;
+  padding: 12px 16px;
+  background: #fdf8f4;
+  border-left: 3px solid var(--bordeaux);
+  font-size: 0.85rem;
+  color: var(--text-light);
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+.notice strong { color: var(--bordeaux); }
+
+/* GLOBAL PROGRESS */
+.global-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 0;
+  margin: 16px 0 8px;
+}
+.global-progress-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--warm-gray);
+  white-space: nowrap;
+}
+.global-progress-bar {
+  flex: 1;
+  height: 6px;
+  background: var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.global-progress-fill {
+  height: 100%;
+  background: var(--bordeaux);
+  border-radius: 6px;
+  transition: width 0.3s;
+  width: 0%;
+}
+.global-progress-pct {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--primary);
+  min-width: 3rem;
+  text-align: right;
+}
+
+/* ACTIONS */
+.actions-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 4px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-primary { background: var(--primary); color: white; }
+.btn-primary:hover { background: var(--primary-dark); }
+.btn-outline { background: var(--white); color: var(--primary); border: 1px solid var(--border); }
+.btn-outline:hover { border-color: var(--primary); }
+.btn svg { width: 14px; height: 14px; }
+
+/* SECTIONS */
+.section {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-bottom: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.section:hover { box-shadow: var(--shadow-lg); }
+.section.active { border-color: var(--primary); }
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 20px;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.2s;
+}
+.section-header:hover { background: var(--cream); }
+
+.section-number {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: white;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 0.85rem; flex-shrink: 0;
+}
+.section.completed .section-number { background: var(--success); }
+
+.section-title-wrap { flex: 1; }
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem;
+  color: var(--primary);
+  font-weight: 600;
+}
+.section-subtitle { font-size: 0.78rem; color: var(--warm-gray); margin-top: 2px; }
+
+.section-progress { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.section-progress-bar { width: 56px; height: 4px; background: var(--border); border-radius: 4px; overflow: hidden; }
+.section-progress-fill { height: 100%; background: var(--bordeaux); border-radius: 4px; transition: width 0.3s; width: 0%; }
+.section-progress-text { font-size: 0.72rem; font-weight: 600; color: var(--warm-gray); min-width: 2rem; text-align: right; }
+
+.section-chevron { width: 18px; height: 18px; transition: transform 0.3s; color: var(--warm-gray); flex-shrink: 0; }
+.section.active .section-chevron { transform: rotate(180deg); }
+
+.section-body { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+.section.active .section-body { max-height: 8000px; }
+.section-body-inner { padding: 0 20px 20px; }
+
+/* QUESTIONS */
+.question { padding: 16px 0; border-bottom: 1px solid var(--cream); }
+.question:last-child { border-bottom: none; }
+.q-label { display: flex; gap: 8px; margin-bottom: 10px; font-size: 0.92rem; font-weight: 500; line-height: 1.5; }
+.q-num { color: var(--bordeaux); font-weight: 700; flex-shrink: 0; }
+.q-hint { font-size: 0.8rem; color: var(--warm-gray); margin-bottom: 10px; font-style: italic; }
+
+/* FORM */
+input[type="text"], input[type="number"], textarea, select {
+  width: 100%; padding: 10px 14px;
+  border: 1px solid var(--border); border-radius: 4px;
+  font-family: 'Inter', sans-serif; font-size: 0.88rem; color: var(--text);
+  background: var(--white); transition: border-color 0.2s, box-shadow 0.2s;
+}
+input:focus, textarea:focus, select:focus {
+  outline: none; border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(27,58,92,0.08);
+}
+textarea { resize: vertical; min-height: 72px; }
+
+.radio-group, .checkbox-group { display: flex; flex-direction: column; gap: 4px; }
+.radio-option, .checkbox-option {
+  display: flex; align-items: flex-start; gap: 8px;
+  padding: 8px 10px; border-radius: 4px; cursor: pointer; transition: background 0.15s;
+}
+.radio-option:hover, .checkbox-option:hover { background: var(--cream); }
+.radio-option input, .checkbox-option input {
+  margin-top: 3px; accent-color: var(--bordeaux); width: 16px; height: 16px; flex-shrink: 0;
+}
+.radio-option span, .checkbox-option span { font-size: 0.88rem; }
+
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.field-row.three { grid-template-columns: 1fr 1fr 1fr; }
+.field-group label { display: block; font-size: 0.78rem; font-weight: 500; color: var(--warm-gray); margin-bottom: 4px; }
+
+.slider-wrap { display: flex; align-items: center; gap: 12px; }
+.slider-wrap input[type="range"] { flex: 1; accent-color: var(--bordeaux); height: 6px; border: none; padding: 0; }
+.slider-value { font-size: 1.4rem; font-weight: 700; color: var(--bordeaux); min-width: 2.5rem; text-align: center; font-family: 'Playfair Display', serif; }
+
+.confidential-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  background: #fdf0f0; color: var(--bordeaux); font-size: 0.72rem; font-weight: 600;
+  padding: 2px 8px; border-radius: 12px; margin-left: 8px; font-family: 'Inter', sans-serif;
+}
+
+/* FOOTER */
+.footer { background: var(--primary-dark); color: rgba(255,255,255,0.6); margin-top: 48px; }
+.footer-inner {
+  max-width: 860px; margin: 0 auto; padding: 32px 2rem;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px;
+}
+.footer-brand { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: white; margin-bottom: 4px; }
+.footer-tagline { font-size: 0.8rem; color: rgba(255,255,255,0.4); }
+.footer-right { text-align: right; font-size: 0.8rem; line-height: 1.8; }
+.footer-right a { color: rgba(255,255,255,0.5); text-decoration: none; }
+.footer-divider { width: 100%; border: none; border-top: 1px solid rgba(255,255,255,0.08); margin: 0; }
+.footer-bottom { max-width: 860px; margin: 0 auto; padding: 12px 2rem; font-size: 0.72rem; text-align: center; color: rgba(255,255,255,0.3); }
+
+/* TOAST */
+.toast {
+  position: fixed; bottom: 24px; right: 24px;
+  background: var(--primary); color: white;
+  padding: 12px 24px; border-radius: 4px; font-size: 0.88rem; font-weight: 500;
+  opacity: 0; transform: translateY(12px);
+  transition: all 0.3s; z-index: 999; pointer-events: none;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+
+/* PRINT */
+@media print {
+  body { background: white; }
+  .hero { min-height: auto; background: white; color: var(--primary); }
+  .hero::after { display: none; }
+  .hero h1 { color: var(--primary); }
+  .hero-brand, .hero-sub { color: var(--text-light); }
+  .hero-logo { border-color: var(--primary); color: var(--primary); }
+  .actions-bar, .global-progress, .section-chevron, .section-progress { display: none; }
+  .container { max-width: 100%; padding: 0 1rem; }
+  .intro-card { box-shadow: none; border: 1px solid #ccc; margin-top: 0; }
+  .section { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; margin-bottom: 8px; }
+  .section-body { max-height: none !important; overflow: visible !important; }
+  .section-header { cursor: default; padding: 10px 14px; }
+  .question { break-inside: avoid; }
+  input, textarea, select { border: 1px solid #999; }
+  .footer { background: white; color: var(--text); }
+  .footer-brand { color: var(--primary); }
+  .footer-inner { padding: 16px 0; }
+  .footer-right, .footer-bottom { color: var(--text-light); }
+  .footer-divider { border-top-color: #ccc; }
+}
+
+@media (max-width: 600px) {
+  .hero { padding: 40px 0 48px; }
+  .hero h1 { font-size: 1.7rem; }
+  .container { padding: 16px 12px; }
+  .intro-card { padding: 20px; margin-top: -12px; }
+  .section-header { padding: 12px 14px; }
+  .section-body-inner { padding: 0 14px 14px; }
+  .field-row, .field-row.three { grid-template-columns: 1fr; }
+  .global-progress { padding: 12px 0; }
+  .footer-inner { flex-direction: column; text-align: center; }
+  .footer-right { text-align: center; }
+}
+
+        /* ═══ VISUAL ENHANCEMENTS ═══ */
+
+        /* Glassmorphism cards */
+        .glass-card {
+            background: rgba(255,255,255,0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 16px;
+        }
+
+        /* Gradient text for hero headlines */
+        .gradient-text {
+            background: linear-gradient(135deg, #fff 0%, #C8A45C 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Scroll reveal animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+
+        /* Enhanced card hover with depth */
+        .card:hover, .expertise-card:hover, .how-card:hover, .scenario-card:hover, .scenario-card-new:hover, .formule-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+        }
+
+        /* Parallax hero background */
+        .hero-bg img {
+            transform: scale(1.1);
+            transition: transform 0.3s ease;
+        }
+
+        /* Enhanced nav scroll state */
+        nav.scrolled, .nav.scrolled {
+            box-shadow: 0 4px 30px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        /* RB banner gradient animation */
+        .rb-banner {
+            background-size: 200% 200%;
+            animation: gradient-shift 6s ease infinite;
+        }
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Form focus states */
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--bordeaux) !important;
+            box-shadow: 0 0 0 3px rgba(126,49,63,0.15) !important;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        /* FAQ accordion chevron rotation */
+        .faq-toggle .chevron,
+        details summary::after {
+            transition: transform 0.3s ease;
+        }
+        details[open] summary::after {
+            transform: rotate(180deg);
+        }
+
+        /* Smooth section transitions */
+        section {
+            position: relative;
+        }
+
+        /* Counter animation placeholder */
+        .counter-animate {
+            display: inline-block;
+        }
+
+        /* Team member hover glow */
+        .team-member:hover {
+            border-color: var(--bordeaux);
+            box-shadow: 0 8px 32px rgba(126,49,63,0.08);
+            transform: translateY(-4px);
+        }
+        .team-member {
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        /* Approach items animation */
+        .approach-item {
+            transition: all 0.3s ease;
+        }
+        .approach-item:hover {
+            background: rgba(255,255,255,0.08);
+            transform: translateX(4px);
+        }
+
+        /* Office cards hover */
+        .office {
+            transition: all 0.3s ease;
+        }
+        .office:hover {
+            background: rgba(255,255,255,0.08);
+            transform: translateY(-4px);
+        }
+
+        /* Overline animated underline */
+        .overline {
+            position: relative;
+            display: inline-block;
+        }
+
+        /* Smooth link underline effect */
+        .footer a {
+            position: relative;
+        }
+        .footer a::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--white);
+            transition: width 0.3s ease;
+        }
+        .footer a:hover::after {
+            width: 100%;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-content">
+    <div class="hero-brand">Bedrijvendokter &mdash; Dr. Karel Anseeuw</div>
+    <h1>Vragenlijst voor de Vennoten</h1>
+    <div class="hero-sub">Validatie en Verdieping &mdash; 48 vragen over 7 thema's</div>
+    <div class="hero-logo">ADVOCOM</div>
+  </div>
+</div>
+
+<!-- Trust bar -->
+<div style="background:var(--cream);padding:16px 0;text-align:center;border-bottom:1px solid var(--border);">
+  <div style="max-width:800px;margin:0 auto;display:flex;justify-content:center;align-items:center;gap:24px;flex-wrap:wrap;font-family:'Inter',sans-serif;font-size:14px;color:var(--text-muted);">
+    <span>★★★★★ <strong style="color:var(--text);">4.8/5</strong> op Google</span>
+    <span>|</span>
+    <span><strong style="color:var(--text);">40+ jaar</strong> ervaring</span>
+    <span>|</span>
+    <span><strong style="color:var(--text);">22</strong> teamleden</span>
+    <span>|</span>
+    <span><strong style="color:var(--text);">3</strong> kantoren in België</span>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="intro-card">
+    <h2>Doel van deze vragenlijst</h2>
+    <p>Dit businessplan is opgesteld op basis van publiek beschikbare informatie, sectordata en best practices. Om de strategische aanbevelingen te vertalen naar een actieplan op maat van Advocom, is validatie door de vennoten essentieel.</p>
+    <p>Deze vragenlijst dekt zeven thema's en is ontworpen om in een werksessie van 2&ndash;3 uur doorgenomen te worden. Eerlijke antwoorden zijn waardevoller dan politiek correcte antwoorden.</p>
+    <div>
+      <span class="badge">48 vragen</span>
+      <span class="badge">7 thema's</span>
+      <span class="badge">2&ndash;3 uur</span>
+    </div>
+    <div class="notice">
+      <strong>Vertrouwelijkheid:</strong> Alle antwoorden worden vertrouwelijk behandeld en uitsluitend gebruikt in het kader van de strategische begeleiding. De persoonlijke vragen (thema 7) worden enkel gedeeld met de externe consultant.
+    </div>
+  </div>
+
+  <div class="global-progress">
+    <span class="global-progress-label">Voortgang</span>
+    <div class="global-progress-bar"><div class="global-progress-fill" id="globalFill"></div></div>
+    <span class="global-progress-pct" id="globalPct">0%</span>
+  </div>
+
+  <div class="actions-bar">
+    <button class="btn btn-primary" onclick="printPDF()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+      Opslaan als PDF
+    </button>
+    <button class="btn btn-outline" onclick="copyAnswers()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+      Kopieer antwoorden
+    </button>
+    <button class="btn btn-outline" onclick="expandAll()">Alles openen</button>
+    <button class="btn btn-outline" onclick="collapseAll()">Alles sluiten</button>
+  </div>
+
+  <div id="sections"></div>
+
+</div>
+
+
+<!-- Wist u dat? sectie -->
+<section style="background:var(--bordeaux,#7e313f);padding:80px 24px;">
+  <div style="max-width:1100px;margin:0 auto;">
+    <p style="text-align:center;font-size:0.78rem;text-transform:uppercase;letter-spacing:2px;font-weight:600;color:rgba(255,255,255,0.5);margin-bottom:12px;font-family:'Inter',sans-serif;">Wist u dat?</p>
+    <h2 style="text-align:center;font-family:'Playfair Display',serif;font-size:2rem;color:white;margin-bottom:48px;">Cijfers die u moet kennen</h2>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:24px;">
+
+      <div style="text-align:center;padding:24px 16px;">
+        <div style="font-family:'Playfair Display',serif;font-size:2.4rem;font-weight:700;color:white;margin-bottom:12px;line-height:1;">10 min</div>
+        <p style="font-size:0.92rem;color:rgba(255,255,255,0.8);line-height:1.6;">Met onze vragenlijst weet u in 10 minuten welke advocaat u nodig hebt.</p>
+      </div>
+      <div style="text-align:center;padding:24px 16px;">
+        <div style="font-family:'Playfair Display',serif;font-size:2.4rem;font-weight:700;color:white;margin-bottom:12px;line-height:1;">Gratis</div>
+        <p style="font-size:0.92rem;color:rgba(255,255,255,0.8);line-height:1.6;">Het eerste orienterend gesprek bij Advocom is altijd kosteloos.</p>
+      </div>
+      <div style="text-align:center;padding:24px 16px;">
+        <div style="font-family:'Playfair Display',serif;font-size:2.4rem;font-weight:700;color:white;margin-bottom:12px;line-height:1;">22</div>
+        <p style="font-size:0.92rem;color:rgba(255,255,255,0.8);line-height:1.6;">Juristen staan voor u klaar bij Advocom, met elk hun eigen specialisatie.</p>
+      </div>
+      <div style="text-align:center;padding:24px 16px;">
+        <div style="font-family:'Playfair Display',serif;font-size:2.4rem;font-weight:700;color:white;margin-bottom:12px;line-height:1;">Sinds 1982</div>
+        <p style="font-size:0.92rem;color:rgba(255,255,255,0.8);line-height:1.6;">Advocom staat al meer dan 40 jaar aan de zijde van ondernemers en particulieren.</p>
+      </div>
+    </div>
+  </div>
+  <style>@media(max-width:768px){section[style*="background:var(--bordeaux"] div[style*="grid-template-columns:repeat(4"]{grid-template-columns:1fr 1fr!important;}}@media(max-width:480px){section[style*="background:var(--bordeaux"] div[style*="grid-template-columns:repeat(4"]{grid-template-columns:1fr!important;}}</style>
+</section>
+
+<!-- Videoconsult sectie -->
+<section id="videoconsult" style="background:var(--cream,#F8F6F3);padding:100px 24px;">
+  <div style="max-width:1000px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;">
+    <div>
+      <p style="color:var(--bordeaux,#7e313f);font-size:0.78rem;text-transform:uppercase;letter-spacing:2px;font-weight:600;margin-bottom:12px;font-family:'Inter',sans-serif;">Nieuw bij Advocom</p>
+      <h2 style="font-family:'Playfair Display',serif;color:var(--primary,#1B3A5C);font-size:2.2rem;margin-bottom:20px;line-height:1.2;">Videoconsult vanuit uw living</h2>
+      <p style="color:var(--text-light,#5a5a5a);font-size:1rem;line-height:1.8;margin-bottom:24px;">Geen tijd om naar kantoor te komen? Plan een videoconsult met een van onze advocaten. Dezelfde kwaliteit en vertrouwelijkheid, vanuit uw eigen omgeving.</p>
+      <ul style="list-style:none;padding:0;margin:0 0 32px 0;">
+        <li style="padding:8px 0;font-size:0.95rem;color:var(--text,#2D2D2D);display:flex;align-items:center;gap:10px;"><span style="color:var(--bordeaux,#7e313f);font-weight:700;">&#10003;</span> 30 of 60 minuten sessie</li>
+        <li style="padding:8px 0;font-size:0.95rem;color:var(--text,#2D2D2D);display:flex;align-items:center;gap:10px;"><span style="color:var(--bordeaux,#7e313f);font-weight:700;">&#10003;</span> Via Microsoft Teams of Google Meet</li>
+        <li style="padding:8px 0;font-size:0.95rem;color:var(--text,#2D2D2D);display:flex;align-items:center;gap:10px;"><span style="color:var(--bordeaux,#7e313f);font-weight:700;">&#10003;</span> Scherm delen voor documenten</li>
+        <li style="padding:8px 0;font-size:0.95rem;color:var(--text,#2D2D2D);display:flex;align-items:center;gap:10px;"><span style="color:var(--bordeaux,#7e313f);font-weight:700;">&#10003;</span> Volledig vertrouwelijk en beveiligd</li>
+        <li style="padding:8px 0;font-size:0.95rem;color:var(--text,#2D2D2D);display:flex;align-items:center;gap:10px;"><span style="color:var(--bordeaux,#7e313f);font-weight:700;">&#10003;</span> Rechtsbijstandsverzekering aanvaard</li>
+      </ul>
+      <a href="#afspraak" style="display:inline-block;background:var(--bordeaux,#7e313f);color:white;padding:16px 36px;border-radius:4px;text-decoration:none;font-weight:600;font-size:1rem;transition:background .3s;" onmouseover="this.style.background='#9a4555'" onmouseout="this.style.background='var(--bordeaux,#7e313f)'">Plan uw videoconsult &rarr;</a>
+    </div>
+    <div style="position:relative;">
+      <img src="https://images.unsplash.com/photo-1609234656388-0ff363383899?w=600&q=80" alt="Videoconsult met advocaat" style="width:100%;border-radius:12px;object-fit:cover;aspect-ratio:4/3;box-shadow:0 20px 60px rgba(0,0,0,0.1);">
+      <div style="position:absolute;bottom:-16px;left:-16px;background:white;padding:16px 20px;border-radius:10px;box-shadow:0 4px 20px rgba(0,0,0,0.1);display:flex;align-items:center;gap:10px;">
+        <div style="width:40px;height:40px;background:var(--bordeaux,#7e313f);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:18px;">&#x1F4F9;</div>
+        <div><strong style="font-size:0.9rem;display:block;">1.200+</strong><span style="font-size:0.78rem;color:var(--text-light,#5a5a5a);">videoconsulten in 2025</span></div>
+      </div>
+    </div>
+  </div>
+  <style>@media(max-width:768px){#videoconsult > div{grid-template-columns:1fr!important;}}</style>
+</section>
+
+<!-- Testimonials sectie -->
+<section style="padding:100px 24px;background:var(--cream,#F8F6F3);">
+  <div style="max-width:900px;margin:0 auto;">
+    <div style="text-align:center;margin-bottom:56px;">
+      <p style="color:var(--bordeaux,#7e313f);font-size:0.78rem;text-transform:uppercase;letter-spacing:2px;font-weight:600;margin-bottom:12px;font-family:'Inter',sans-serif;">Ervaringen</p>
+      <h2 style="font-family:'Playfair Display',serif;font-size:2.2rem;color:var(--primary,#1B3A5C);">Wat onze clienten zeggen</h2>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px;">
+
+      <div style="background:white;padding:36px 32px;border-radius:8px;border:1px solid var(--border,#e0ddd8);position:relative;">
+        <div style="font-size:48px;color:var(--bordeaux,#7e313f);opacity:0.2;font-family:Georgia,serif;line-height:1;position:absolute;top:20px;left:24px;">&ldquo;</div>
+        <p style="font-size:0.95rem;color:var(--text,#2D2D2D);line-height:1.7;margin-bottom:20px;padding-top:24px;font-style:italic;">De second opinion van Advocom wees op een fout in het advies van mijn vorige advocaat. Dat heeft mij EUR 20.000 bespaard.</p>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div style="width:40px;height:40px;background:var(--primary,#1B3A5C);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-weight:600;font-size:0.85rem;">C</div>
+          <div><strong style="font-size:0.88rem;display:block;">Christine L.</strong><span style="font-size:0.8rem;color:var(--text-light,#5a5a5a);">Zelfstandige, Leuven</span></div>
+        </div>
+      </div>
+      <div style="background:white;padding:36px 32px;border-radius:8px;border:1px solid var(--border,#e0ddd8);position:relative;">
+        <div style="font-size:48px;color:var(--bordeaux,#7e313f);opacity:0.2;font-family:Georgia,serif;line-height:1;position:absolute;top:20px;left:24px;">&ldquo;</div>
+        <p style="font-size:0.95rem;color:var(--text,#2D2D2D);line-height:1.7;margin-bottom:20px;padding-top:24px;font-style:italic;">Ik wilde gewoon bevestiging dat ik op de juiste weg zat. Advocom gaf me die zekerheid.</p>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div style="width:40px;height:40px;background:var(--primary,#1B3A5C);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-weight:600;font-size:0.85rem;">P</div>
+          <div><strong style="font-size:0.88rem;display:block;">Patrick D.</strong><span style="font-size:0.8rem;color:var(--text-light,#5a5a5a);">Manager, Brussel</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <style>@media(max-width:768px){section div[style*="grid-template-columns:1fr 1fr"]{grid-template-columns:1fr!important;}}</style>
+</section>
+
+<!-- Blog preview sectie -->
+<section style="padding:100px 24px;background:white;">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div style="text-align:center;margin-bottom:56px;">
+      <p style="color:var(--bordeaux,#7e313f);font-size:0.78rem;text-transform:uppercase;letter-spacing:2px;font-weight:600;margin-bottom:12px;font-family:'Inter',sans-serif;">Kennis &amp; Inzichten</p>
+      <h2 style="font-family:'Playfair Display',serif;font-size:2.2rem;color:var(--primary,#1B3A5C);margin-bottom:16px;">Recente artikelen</h2>
+      <p style="color:var(--text-light,#5a5a5a);font-size:1.05rem;max-width:560px;margin:0 auto;">Blijf op de hoogte van juridische ontwikkelingen die u aanbelangen.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:28px;">
+
+      <article style="background:white;border:1px solid var(--border,#e0ddd8);border-radius:8px;overflow:hidden;transition:all .3s;" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 12px 40px rgba(0,0,0,0.08)'" onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='none'">
+        <div style="height:180px;background:linear-gradient(135deg,var(--primary,#1B3A5C),var(--primary-dark,#0F2640));display:flex;align-items:center;justify-content:center;">
+          <span style="font-size:48px;opacity:0.3;">&#x1F4D6;</span>
+        </div>
+        <div style="padding:24px;">
+          <p style="font-size:0.78rem;color:var(--bordeaux,#7e313f);font-weight:600;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;">16 feb 2026</p>
+          <h3 style="font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--primary,#1B3A5C);margin-bottom:10px;line-height:1.3;">Hoe kiest u de juiste advocaat?</h3>
+          <p style="font-size:0.88rem;color:var(--text-light,#5a5a5a);line-height:1.6;margin-bottom:16px;">Een checklist met 10 vragen die u moet stellen voor u een advocaat kiest.</p>
+          <a href="#" style="color:var(--bordeaux,#7e313f);font-weight:600;font-size:0.88rem;text-decoration:none;">Lees meer &rarr;</a>
+        </div>
+      </article>
+      <article style="background:white;border:1px solid var(--border,#e0ddd8);border-radius:8px;overflow:hidden;transition:all .3s;" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 12px 40px rgba(0,0,0,0.08)'" onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='none'">
+        <div style="height:180px;background:linear-gradient(135deg,var(--primary,#1B3A5C),var(--primary-dark,#0F2640));display:flex;align-items:center;justify-content:center;">
+          <span style="font-size:48px;opacity:0.3;">&#x1F4D6;</span>
+        </div>
+        <div style="padding:24px;">
+          <p style="font-size:0.78rem;color:var(--bordeaux,#7e313f);font-weight:600;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;">1 feb 2026</p>
+          <h3 style="font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--primary,#1B3A5C);margin-bottom:10px;line-height:1.3;">Wat kost een advocaat in Belgie in 2026?</h3>
+          <p style="font-size:0.88rem;color:var(--text-light,#5a5a5a);line-height:1.6;margin-bottom:16px;">Een eerlijk overzicht van uurtarieven, vaste prijzen en pro deo.</p>
+          <a href="#" style="color:var(--bordeaux,#7e313f);font-weight:600;font-size:0.88rem;text-decoration:none;">Lees meer &rarr;</a>
+        </div>
+      </article>
+      <article style="background:white;border:1px solid var(--border,#e0ddd8);border-radius:8px;overflow:hidden;transition:all .3s;" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 12px 40px rgba(0,0,0,0.08)'" onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='none'">
+        <div style="height:180px;background:linear-gradient(135deg,var(--primary,#1B3A5C),var(--primary-dark,#0F2640));display:flex;align-items:center;justify-content:center;">
+          <span style="font-size:48px;opacity:0.3;">&#x1F4D6;</span>
+        </div>
+        <div style="padding:24px;">
+          <p style="font-size:0.78rem;color:var(--bordeaux,#7e313f);font-weight:600;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;">18 jan 2026</p>
+          <h3 style="font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--primary,#1B3A5C);margin-bottom:10px;line-height:1.3;">Eerste consult bij de advocaat: wat meebrengen?</h3>
+          <p style="font-size:0.88rem;color:var(--text-light,#5a5a5a);line-height:1.6;margin-bottom:16px;">Bereid u goed voor op uw eerste afspraak met deze checklist.</p>
+          <a href="#" style="color:var(--bordeaux,#7e313f);font-weight:600;font-size:0.88rem;text-decoration:none;">Lees meer &rarr;</a>
+        </div>
+      </article>
+    </div>
+  </div>
+  <style>@media(max-width:768px){section:last-of-type div[style*="grid-template-columns:repeat(3"]{grid-template-columns:1fr!important;}}</style>
+</section>
+
+<!-- Afspraak maken sectie -->
+<section id="afspraak" style="background:var(--primary,#1B3A5C);padding:100px 24px;">
+  <div style="max-width:700px;margin:0 auto;text-align:center;color:white;">
+    <p style="font-size:0.78rem;text-transform:uppercase;letter-spacing:2px;font-weight:600;opacity:0.4;margin-bottom:12px;font-family:'Inter',sans-serif;">Neem de eerste stap</p>
+    <h2 style="font-family:'Playfair Display',serif;font-size:2.4rem;margin-bottom:16px;color:white;">Maak een afspraak</h2>
+    <p style="opacity:0.7;margin-bottom:48px;font-size:1.05rem;line-height:1.8;">Kies wat het beste bij u past. Eerste consult is altijd vrijblijvend.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;">
+      <a href="tel:011454550" style="text-decoration:none;color:white;background:rgba(255,255,255,0.08);padding:32px 20px;border-radius:12px;cursor:pointer;transition:all .3s;border:1px solid rgba(255,255,255,0.1);" onmouseover="this.style.background='rgba(255,255,255,0.15)';this.style.transform='translateY(-4px)'" onmouseout="this.style.background='rgba(255,255,255,0.08)';this.style.transform='translateY(0)'">
+        <div style="font-size:36px;margin-bottom:12px;">&#x1F3E2;</div>
+        <h4 style="font-family:'Playfair Display',serif;color:white;font-size:1.1rem;margin-bottom:8px;">Op kantoor</h4>
+        <p style="font-size:0.82rem;opacity:0.6;line-height:1.5;">Paal, Opglabbeek of Brussel</p>
+      </a>
+      <a href="#videoconsult" style="text-decoration:none;color:white;background:rgba(255,255,255,0.08);padding:32px 20px;border-radius:12px;cursor:pointer;transition:all .3s;border:1px solid rgba(255,255,255,0.1);" onmouseover="this.style.background='rgba(255,255,255,0.15)';this.style.transform='translateY(-4px)'" onmouseout="this.style.background='rgba(255,255,255,0.08)';this.style.transform='translateY(0)'">
+        <div style="font-size:36px;margin-bottom:12px;">&#x1F4F9;</div>
+        <h4 style="font-family:'Playfair Display',serif;color:white;font-size:1.1rem;margin-bottom:8px;">Videoconsult</h4>
+        <p style="font-size:0.82rem;opacity:0.6;line-height:1.5;">Teams of Google Meet</p>
+      </a>
+      <a href="tel:011454550" style="text-decoration:none;color:white;background:rgba(255,255,255,0.08);padding:32px 20px;border-radius:12px;cursor:pointer;transition:all .3s;border:1px solid rgba(255,255,255,0.1);" onmouseover="this.style.background='rgba(255,255,255,0.15)';this.style.transform='translateY(-4px)'" onmouseout="this.style.background='rgba(255,255,255,0.08)';this.style.transform='translateY(0)'">
+        <div style="font-size:36px;margin-bottom:12px;">&#x1F4DE;</div>
+        <h4 style="font-family:'Playfair Display',serif;color:white;font-size:1.1rem;margin-bottom:8px;">Terugbelverzoek</h4>
+        <p style="font-size:0.82rem;opacity:0.6;line-height:1.5;">Wij bellen u binnen 2 uur terug</p>
+      </a>
+    </div>
+    <p style="margin-top:32px;font-size:0.85rem;opacity:0.5;">Of bel direct: <a href="tel:011454550" style="color:white;text-decoration:underline;">011 45 45 50</a></p>
+  </div>
+  <style>@media(max-width:640px){#afspraak > div > div:nth-child(4){grid-template-columns:1fr!important;}}</style>
+</section>
+
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-left">
+      <div class="footer-brand">Bedrijvendokter</div>
+      <div class="footer-tagline">Strategische begeleiding voor ambitieuze ondernemingen</div>
+    </div>
+    <div class="footer-right">
+      Dr. Karel Anseeuw<br>
+      Vertrouwelijk document &mdash; 2026
+    </div>
+  </div>
+  <hr class="footer-divider">
+  <div class="footer-bottom">
+    &copy; 2026 Bedrijvendokter. Alle rechten voorbehouden. Dit document en de inhoud ervan zijn strikt vertrouwelijk.
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const sections = [
+  {
+    id: 'financieel', num: 1, title: 'Financieel', subtitle: 'Vragen 1\u201310',
+    questions: [
+      { n:1, text:'Wat is de totale omzet van Advocom over de laatste 3 boekjaren?', hint:'Geef de omzet per jaar.', type:'multi', fields:[
+        {label:'2023 (\u20ac)', name:'q1_2023', type:'number', placeholder:'bv. 2.500.000'},
+        {label:'2024 (\u20ac)', name:'q1_2024', type:'number', placeholder:'bv. 2.700.000'},
+        {label:'2025 (\u20ac)', name:'q1_2025', type:'number', placeholder:'bv. 2.900.000'}
+      ]},
+      { n:2, text:'Hoe is de omzet verdeeld over de rechtsgebieden?', hint:'Geef percentages per domein. Het totaal moet 100% zijn.', type:'multi', fields:[
+        {label:'Ondernemingsrecht (%)', name:'q2_onderneming', type:'number', placeholder:'%'},
+        {label:'Familierecht (%)', name:'q2_familie', type:'number', placeholder:'%'},
+        {label:'Arbeidsrecht (%)', name:'q2_arbeid', type:'number', placeholder:'%'},
+        {label:'Vastgoed (%)', name:'q2_vastgoed', type:'number', placeholder:'%'},
+        {label:'Strafrecht (%)', name:'q2_straf', type:'number', placeholder:'%'},
+        {label:'Overige (%)', name:'q2_overig', type:'number', placeholder:'%'}
+      ]},
+      { n:3, text:'Wat is het gemiddelde uurtarief per profiel?', hint:'Geef het tarief in euro excl. BTW.', type:'multi', fields:[
+        {label:'Vennoot (\u20ac/u)', name:'q3_partner', type:'number', placeholder:'bv. 200'},
+        {label:'Senior medewerker (\u20ac/u)', name:'q3_senior', type:'number', placeholder:'bv. 160'},
+        {label:'Junior medewerker (\u20ac/u)', name:'q3_junior', type:'number', placeholder:'bv. 120'},
+        {label:'Stagiair (\u20ac/u)', name:'q3_stagiair', type:'number', placeholder:'bv. 80'}
+      ]},
+      { n:4, text:'Wat is de gemiddelde declarabiliteit per profiel?', hint:'Facturable uren / beschikbare uren. Sector benchmark: 60\u201370%.', type:'multi', fields:[
+        {label:'Vennoot (%)', name:'q4_partner', type:'number', placeholder:'bv. 65'},
+        {label:'Senior medewerker (%)', name:'q4_senior', type:'number', placeholder:'bv. 70'},
+        {label:'Junior medewerker (%)', name:'q4_junior', type:'number', placeholder:'bv. 75'},
+        {label:'Stagiair (%)', name:'q4_stagiair', type:'number', placeholder:'bv. 60'}
+      ]},
+      { n:5, text:'Wat is de gemiddelde omzet per advocaat?', hint:'Totale omzet / 18 advocaten.', type:'number', name:'q5', placeholder:'bv. 155.000'},
+      { n:6, text:'Wat is de debiteurentermijn?', hint:'Gemiddeld aantal dagen tussen facturatie en betaling.', type:'number', name:'q6', placeholder:'bv. 45 dagen'},
+      { n:7, text:'Hoeveel procent van de gefactureerde bedragen wordt uiteindelijk niet ge\u00efnd?', hint:'Bad debt ratio in procent.', type:'number', name:'q7', placeholder:'bv. 3'},
+      { n:8, text:'Wat zijn de jaarlijkse vaste kosten van het kantoor?', hint:'Huur/afschrijving pand, IT, personeel, verzekeringen.', type:'textarea', name:'q8', placeholder:'Geef een opsplitsing van de belangrijkste kostenposten...'},
+      { n:9, text:'Hoe wordt de winst verdeeld onder de vennoten?', type:'radio', name:'q9', options:['Gelijke verdeling','Prestatiegebonden (op basis van omzet/declarabiliteit)','Hybride (vast deel + prestatiedeel)','Anders'], hasOther:true },
+      { n:10, text:'Is er een investeringsbudget beschikbaar voor 2026\u20132027?', type:'radio', name:'q10', options:['Ja','Nee','Nog te bespreken'], hasAmount:true, amountLabel:'Zo ja, hoeveel? (\u20ac)', amountName:'q10_bedrag' }
+    ]
+  },
+  {
+    id: 'organisatie', num: 2, title: 'Organisatie en Team', subtitle: 'Vragen 11\u201318',
+    questions: [
+      { n:11, text:'Hoe is het team van 18 advocaten verdeeld over de rechtsgebieden?', hint:'Geef per domein het aantal advocaten.', type:'textarea', name:'q11', placeholder:'bv. Ondernemingsrecht: 5, Familierecht: 4, ...'},
+      { n:12, text:'Hoeveel ondersteunend personeel is er?', hint:'Secretariaat, paralegals, kantoormanager, IT, marketing.', type:'textarea', name:'q12', placeholder:'Geef per functie het aantal...'},
+      { n:13, text:'Is er een formele organisatiestructuur (organogram)?', type:'radio', name:'q13', options:['Ja, formeel vastgelegd','Informeel, iedereen weet wie wat doet','Nee, niet echt'], hasOther:true },
+      { n:14, text:'Hoe wordt de werkdruk ervaren door het team?', hint:'Is er een werkdrukonderzoek gedaan?', type:'textarea', name:'q14', placeholder:'Beschrijf de werkdruk en eventuele onderzoeksresultaten...'},
+      { n:15, text:'Wat is het personeelsverloop van de afgelopen 3 jaar?', hint:'Vertrokken advocaten / gemiddeld aantal.', type:'multi', fields:[
+        {label:'Vertrokken (2023)', name:'q15_2023', type:'number', placeholder:'aantal'},
+        {label:'Vertrokken (2024)', name:'q15_2024', type:'number', placeholder:'aantal'},
+        {label:'Vertrokken (2025)', name:'q15_2025', type:'number', placeholder:'aantal'}
+      ]},
+      { n:16, text:'Zijn er momenteel openstaande vacatures?', hint:'Welke profielen en hoe lang al open?', type:'textarea', name:'q16', placeholder:'bv. 1 junior arbeidsrecht (3 maanden open)...'},
+      { n:17, text:'Hoeveel wordt jaarlijks ge\u00efnvesteerd in opleiding en vorming?', type:'multi', fields:[
+        {label:'Per advocaat (uren/jaar)', name:'q17_uren', type:'number', placeholder:'bv. 40'},
+        {label:'Per advocaat (\u20ac/jaar)', name:'q17_euro', type:'number', placeholder:'bv. 2.000'}
+      ]},
+      { n:18, text:'Is er een beoordelings- en functioneringsgesprekken-cyclus?', type:'radio', name:'q18', options:['Ja, jaarlijks','Ja, halfjaarlijks','Informeel/ad hoc','Nee'], hasOther:true }
+    ]
+  },
+  {
+    id: 'strategie', num: 3, title: 'Strategie en Groei', subtitle: 'Vragen 19\u201326',
+    questions: [
+      { n:19, text:'Wat is de groeiambitie van Advocom voor de komende 5 jaar?', type:'radio', name:'q19', options:['Consolideren op huidig niveau','Organische groei 5\u201310% per jaar','Ambitieuze groei >10% per jaar','Anders'], hasOther:true },
+      { n:20, text:'In welke rechtsgebieden zien de vennoten het meeste groeipotentieel?', hint:'Geef een ranking top 3.', type:'multi', fields:[
+        {label:'#1 Meeste potentieel', name:'q20_1', type:'text', placeholder:'bv. Ondernemingsrecht'},
+        {label:'#2', name:'q20_2', type:'text', placeholder:'bv. Arbeidsrecht'},
+        {label:'#3', name:'q20_3', type:'text', placeholder:'bv. Vastgoed'}
+      ]},
+      { n:21, text:'Is er interesse in niche-specialisatie of blijft full-service het model?', type:'radio', name:'q21', options:['Full-service blijft het model','Niche-specialisatie is interessant','Combinatie: full-service met 1\u20132 nichefocussen'], hasOther:true },
+      { n:22, text:'Is laterale groei (aantrekken van een ervaren advocaat met cli\u00ebnteel) een optie?', type:'radio', name:'q22', options:['Ja, actief gezocht','Ja, als de kans zich voordoet','Nee, niet op dit moment'], hasOther:true },
+      { n:23, text:'Is een fusie met of overname van een ander kantoor bespreekbaar?', type:'textarea', name:'q23', placeholder:'Onder welke voorwaarden zou dit bespreekbaar zijn?'},
+      { n:24, text:'Hoe positioneert Advocom zich ten opzichte van de directe concurrenten in Limburg?', hint:'Wat is het onderscheidend vermogen?', type:'textarea', name:'q24', placeholder:'Beschrijf de positionering en het onderscheidend vermogen...'},
+      { n:25, text:'Is er een formeel strategisch plan of jaarplan?', type:'radio', name:'q25', options:['Ja, recent geactualiseerd (< 1 jaar)','Ja, maar verouderd (> 1 jaar)','Nee, niet formeel vastgelegd'], hasOther:true },
+      { n:26, text:'Welke rol speelt de nieuwbouw (2022, \u20ac2M, 1000m\u00b2, seminarzaal) in de strategie?', hint:'Wordt de seminarzaal actief benut?', type:'textarea', name:'q26', placeholder:'Beschrijf het gebruik van het gebouw en de seminarzaal...'}
+    ]
+  },
+  {
+    id: 'marketing', num: 4, title: 'Marketing en Business Development', subtitle: 'Vragen 27\u201334',
+    questions: [
+      { n:27, text:'Wat is het huidige marketingbudget?', type:'multi', fields:[
+        {label:'Jaarlijks bedrag (\u20ac)', name:'q27_euro', type:'number', placeholder:'bv. 25.000'},
+        {label:'Als % van omzet', name:'q27_pct', type:'number', placeholder:'bv. 1'}
+      ]},
+      { n:28, text:'Welke marketingkanalen worden nu ingezet?', type:'checkbox', name:'q28', options:['Website','LinkedIn','Google Ads','Print (advertenties, brochures)','Events/seminars','Netwerken (Voka, Unizo, ...)','Doorverwijzingen','Nieuwsbrief','Andere']},
+      { n:29, text:'Hoeveel nieuwe cli\u00ebnten komen er gemiddeld per maand binnen?', hint:'Via welke kanalen?', type:'multi', fields:[
+        {label:'Aantal per maand', name:'q29_aantal', type:'number', placeholder:'bv. 15'},
+        {label:'Belangrijkste kanaal', name:'q29_kanaal', type:'text', placeholder:'bv. doorverwijzingen'}
+      ]},
+      { n:30, text:'Hoe belangrijk zijn doorverwijzingen als bron van nieuwe dossiers?', hint:'Van bestaande cli\u00ebnten, notarissen, accountants, andere advocaten.', type:'number', name:'q30', placeholder:'Geschat percentage (bv. 60)'},
+      { n:31, text:'Organiseert Advocom events, seminars of webinars?', type:'textarea', name:'q31', placeholder:'Hoe vaak, welk type, met welk bereik?'},
+      { n:32, text:'Hebben de vennoten een persoonlijk netwerk dat actief onderhouden wordt?', hint:'Voka, Unizo, serviceclub, raad van bestuur.', type:'textarea', name:'q32', placeholder:'Beschrijf per vennoot de netwerkactiviteiten...'},
+      { n:33, text:'Is er een contentstrategie (blog, nieuwsbrief, social media)?', type:'radio', name:'q33', options:['Ja, actief en structureel','Ja, maar ad hoc','Nee'], hasOther:true },
+      { n:34, text:'Hoe scoort de website op Google voor relevante zoektermen?', hint:'Is er een SEO-strategie?', type:'textarea', name:'q34', placeholder:'Beschrijf de huidige SEO-aanpak en zichtbaarheid...'}
+    ]
+  },
+  {
+    id: 'it', num: 5, title: 'IT en Digitalisering', subtitle: 'Vragen 35\u201340',
+    questions: [
+      { n:35, text:'Welke software wordt gebruikt voor dossierbeheer?', hint:'Kleos, Cicero, TriSys, Dlex, anders?', type:'multi', fields:[
+        {label:'Software', name:'q35_software', type:'text', placeholder:'bv. Kleos'},
+        {label:'Tevredenheid (1\u201310)', name:'q35_score', type:'number', placeholder:'1\u201310'}
+      ]},
+      { n:36, text:'Is er een CRM-systeem in gebruik?', type:'radio', name:'q36', options:['Ja','Nee'], hasOther:true, otherLabel:'Welk systeem / hoe worden cli\u00ebntrelaties beheerd?' },
+      { n:37, text:'Welke tools worden gebruikt voor tijdsregistratie en facturatie?', type:'multi', fields:[
+        {label:'Software', name:'q37_software', type:'text', placeholder:'bv. Kleos, Excel'},
+        {label:'Tevredenheid (1\u201310)', name:'q37_score', type:'number', placeholder:'1\u201310'}
+      ]},
+      { n:38, text:'Wordt er gebruikgemaakt van AI-tools voor juridisch onderzoek, contractanalyse of documentgeneratie?', type:'radio', name:'q38', options:['Ja, structureel','Ja, experimenteel','Nee, maar ge\u00efnteresseerd','Nee, geen interesse'], hasOther:true },
+      { n:39, text:'Hoe worden documenten beheerd en gedeeld?', type:'checkbox', name:'q39', options:['DMS (Document Management System)','SharePoint / OneDrive','Lokale server','Cloud (Google Drive, Dropbox, ...)','Ge\u00efntegreerd in dossiersoftware','Anders']},
+      { n:40, text:'Wat is de bereidheid van het team om nieuwe technologie te adopteren?', type:'radio', name:'q40', options:['Enthousiast \u2014 het team staat open voor vernieuwing','Afwachtend \u2014 als het bewezen is, willen we het wel proberen','Weerstand \u2014 verandering gaat moeizaam']}
+    ]
+  },
+  {
+    id: 'hr', num: 6, title: 'HR en Werkomgeving', subtitle: 'Vragen 41\u201344',
+    questions: [
+      { n:41, text:'Biedt Advocom flexibel werken aan (thuiswerk, glijdende uren)?', type:'textarea', name:'q41', placeholder:'Beschrijf het beleid rond flexibel werken...'},
+      { n:42, text:'Is er een stagebeleid?', hint:'Hoeveel stagiairs per jaar? Hoeveel blijven na de stage?', type:'multi', fields:[
+        {label:'Stagiairs per jaar', name:'q42_aantal', type:'number', placeholder:'bv. 3'},
+        {label:'Retentie na stage (%)', name:'q42_retentie', type:'number', placeholder:'bv. 50'}
+      ]},
+      { n:43, text:'Hoe positioneert Advocom zich als werkgever op de arbeidsmarkt?', hint:'Wat is het employer brand?', type:'textarea', name:'q43', placeholder:'Beschrijf het werkgeversimago en de positionering...'},
+      { n:44, text:'Zijn er secundaire arbeidsvoorwaarden naast het standaardpakket?', type:'checkbox', name:'q44', options:['Groepsverzekering','Hospitalisatieverzekering','Firmawagen','Opleidingsbudget','Welzijnsprogramma','Maaltijdcheques','Thuiswerkvergoeding','Andere']}
+    ]
+  },
+  {
+    id: 'persoonlijk', num: 7, title: 'Persoonlijke Vragen aan de Vennoten', subtitle: 'Vragen 45\u201348 \u2014 Individueel en vertrouwelijk',
+    confidential: true,
+    questions: [
+      { n:45, text:'Wat is uw persoonlijke ambitie voor de komende 5\u201310 jaar binnen Advocom?', type:'radio', name:'q45', options:['Actief blijven zoals nu','Meer managementrol opnemen','Geleidelijk afbouwen / exit-traject','Anders'], hasOther:true },
+      { n:46, text:'Hoe beoordeelt u uw huidige work-life balance?', type:'slider', name:'q46', min:1, max:10, hint:'1 = slecht, 10 = uitstekend', hasTextarea:true, textareaName:'q46_toelichting', textareaPlaceholder:'Wat zou u willen veranderen?'},
+      { n:47, text:'Welke investering (financieel of in tijd) bent u persoonlijk bereid te doen voor de groei van Advocom in de komende 2 jaar?', type:'textarea', name:'q47', placeholder:'Beschrijf uw bereidheid tot investering...'},
+      { n:48, text:'Als u \u00e9\u00e9n ding aan Advocom zou mogen veranderen, wat zou dat zijn?', type:'textarea', name:'q48', placeholder:'Uw antwoord...'}
+    ]
+  }
+];
+
+// RENDER
+const container = document.getElementById('sections');
+sections.forEach((sec, si) => {
+  const div = document.createElement('div');
+  div.className = 'section' + (si === 0 ? ' active' : '');
+  div.id = 'sec-' + sec.id;
+  div.innerHTML = `
+    <div class="section-header" onclick="toggleSection('${sec.id}')">
+      <div class="section-number">${sec.num}</div>
+      <div class="section-title-wrap">
+        <div class="section-title">${sec.title}${sec.confidential ? '<span class="confidential-badge">Vertrouwelijk</span>' : ''}</div>
+        <div class="section-subtitle">${sec.subtitle}</div>
+      </div>
+      <div class="section-progress">
+        <div class="section-progress-bar"><div class="section-progress-fill" id="prog-${sec.id}"></div></div>
+        <div class="section-progress-text" id="progtxt-${sec.id}">0/${sec.questions.length}</div>
+      </div>
+      <svg class="section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+    <div class="section-body"><div class="section-body-inner" id="body-${sec.id}"></div></div>
+  `;
+  container.appendChild(div);
+  const body = document.getElementById('body-' + sec.id);
+  sec.questions.forEach(q => body.appendChild(renderQuestion(q, sec.id)));
+});
+
+function renderQuestion(q, secId) {
+  const wrap = document.createElement('div');
+  wrap.className = 'question';
+  let html = `<div class="q-label"><span class="q-num">${q.n}.</span><span>${q.text}</span></div>`;
+  if (q.hint) html += `<div class="q-hint">${q.hint}</div>`;
+  switch (q.type) {
+    case 'text': html += `<input type="text" name="${q.name}" placeholder="${q.placeholder||''}" oninput="save();updateProgress()">`; break;
+    case 'number': html += `<input type="number" name="${q.name}" placeholder="${q.placeholder||''}" oninput="save();updateProgress()">`; break;
+    case 'textarea': html += `<textarea name="${q.name}" placeholder="${q.placeholder||''}" rows="3" oninput="save();updateProgress()"></textarea>`; break;
+    case 'radio':
+      html += `<div class="radio-group">`;
+      q.options.forEach(opt => { html += `<label class="radio-option"><input type="radio" name="${q.name}" value="${opt}" onchange="save();updateProgress()"><span>${opt}</span></label>`; });
+      html += `</div>`;
+      if (q.hasOther) html += `<input type="text" name="${q.name}_other" placeholder="Toelichting / anders..." style="margin-top:8px" oninput="save()">`;
+      if (q.hasAmount) html += `<div style="margin-top:8px"><label style="font-size:0.8rem;color:var(--warm-gray)">${q.amountLabel}</label><input type="number" name="${q.amountName}" placeholder="bedrag" oninput="save()"></div>`;
+      break;
+    case 'checkbox':
+      html += `<div class="checkbox-group">`;
+      q.options.forEach(opt => { html += `<label class="checkbox-option"><input type="checkbox" name="${q.name}" value="${opt}" onchange="save();updateProgress()"><span>${opt}</span></label>`; });
+      html += `</div>`; break;
+    case 'multi':
+      const cols = q.fields.length <= 2 ? '' : q.fields.length === 3 ? ' three' : '';
+      html += `<div class="field-row${cols}">`;
+      q.fields.forEach(f => { html += `<div class="field-group"><label>${f.label}</label><input type="${f.type}" name="${f.name}" placeholder="${f.placeholder||''}" oninput="save();updateProgress()"></div>`; });
+      html += `</div>`;
+      if (q.fields.length > 3) {
+        html = `<div class="q-label"><span class="q-num">${q.n}.</span><span>${q.text}</span></div>`;
+        if (q.hint) html += `<div class="q-hint">${q.hint}</div>`;
+        html += `<div class="field-row">`;
+        q.fields.forEach(f => { html += `<div class="field-group"><label>${f.label}</label><input type="${f.type}" name="${f.name}" placeholder="${f.placeholder||''}" oninput="save();updateProgress()"></div>`; });
+        html += `</div>`;
+      }
+      break;
+    case 'slider':
+      html += `<div class="slider-wrap"><input type="range" name="${q.name}" min="${q.min}" max="${q.max}" value="${Math.round((q.min+q.max)/2)}" oninput="this.parentElement.querySelector('.slider-value').textContent=this.value;save();updateProgress()"><span class="slider-value">${Math.round((q.min+q.max)/2)}</span></div>`;
+      if (q.hasTextarea) html += `<textarea name="${q.textareaName}" placeholder="${q.textareaPlaceholder||''}" rows="2" style="margin-top:10px" oninput="save()"></textarea>`;
+      break;
+  }
+  wrap.innerHTML = html;
+  return wrap;
+}
+
+function toggleSection(id) { document.getElementById('sec-' + id).classList.toggle('active'); }
+function expandAll() { document.querySelectorAll('.section').forEach(s => s.classList.add('active')); }
+function collapseAll() { document.querySelectorAll('.section').forEach(s => s.classList.remove('active')); }
+
+function updateProgress() {
+  let totalFilled = 0, totalQuestions = 0;
+  sections.forEach(sec => {
+    let filled = 0;
+    sec.questions.forEach(q => { totalQuestions++; if (isQuestionFilled(q)) { filled++; totalFilled++; } });
+    const pct = Math.round((filled / sec.questions.length) * 100);
+    const progFill = document.getElementById('prog-' + sec.id);
+    const progTxt = document.getElementById('progtxt-' + sec.id);
+    if (progFill) progFill.style.width = pct + '%';
+    if (progTxt) progTxt.textContent = filled + '/' + sec.questions.length;
+    const secEl = document.getElementById('sec-' + sec.id);
+    if (secEl) secEl.classList.toggle('completed', filled === sec.questions.length);
+  });
+  const globalPct = Math.round((totalFilled / totalQuestions) * 100);
+  document.getElementById('globalFill').style.width = globalPct + '%';
+  document.getElementById('globalPct').textContent = globalPct + '%';
+}
+
+function isQuestionFilled(q) {
+  if (q.type === 'multi') return q.fields.some(f => { const el = document.querySelector(`[name="${f.name}"]`); return el && el.value.trim() !== ''; });
+  if (q.type === 'checkbox') return document.querySelectorAll(`[name="${q.name}"]:checked`).length > 0;
+  if (q.type === 'radio') return document.querySelector(`[name="${q.name}"]:checked`) !== null;
+  if (q.type === 'slider') return true;
+  const el = document.querySelector(`[name="${q.name}"]`);
+  return el && el.value.trim() !== '';
+}
+
+function save() {
+  const data = {};
+  document.querySelectorAll('input, textarea, select').forEach(el => {
+    if (!el.name) return;
+    if (el.type === 'radio') { if (el.checked) data[el.name] = el.value; }
+    else if (el.type === 'checkbox') { if (!data[el.name]) data[el.name] = []; if (el.checked) data[el.name].push(el.value); }
+    else { data[el.name] = el.value; }
+  });
+  localStorage.setItem('advocom_vragenlijst', JSON.stringify(data));
+}
+
+function load() {
+  const raw = localStorage.getItem('advocom_vragenlijst');
+  if (!raw) return;
+  try {
+    const data = JSON.parse(raw);
+    Object.keys(data).forEach(name => {
+      const val = data[name];
+      if (Array.isArray(val)) {
+        val.forEach(v => { const el = document.querySelector(`[name="${name}"][value="${CSS.escape(v)}"]`); if (el) el.checked = true; });
+      } else {
+        const els = document.querySelectorAll(`[name="${name}"]`);
+        els.forEach(el => { if (el.type === 'radio') el.checked = (el.value === val); else el.value = val; });
+        if (els[0] && els[0].type === 'range') { const disp = els[0].parentElement.querySelector('.slider-value'); if (disp) disp.textContent = val; }
+      }
+    });
+    updateProgress();
+  } catch(e) {}
+}
+
+function copyAnswers() {
+  let text = 'VRAGENLIJST ADVOCOM \u2014 ANTWOORDEN\n' + '='.repeat(50) + '\n\n';
+  sections.forEach(sec => {
+    text += sec.title.toUpperCase() + ' (' + sec.subtitle + ')\n' + '-'.repeat(40) + '\n';
+    sec.questions.forEach(q => {
+      text += `\nVraag ${q.n}: ${q.text}\n`;
+      if (q.type === 'multi') { q.fields.forEach(f => { const el = document.querySelector(`[name="${f.name}"]`); text += `  ${f.label}: ${el ? el.value || '(niet ingevuld)' : '(niet ingevuld)'}\n`; }); }
+      else if (q.type === 'checkbox') { const checked = [...document.querySelectorAll(`[name="${q.name}"]:checked`)].map(e => e.value); text += `  Antwoord: ${checked.length ? checked.join(', ') : '(niet ingevuld)'}\n`; }
+      else if (q.type === 'radio') { const sel = document.querySelector(`[name="${q.name}"]:checked`); text += `  Antwoord: ${sel ? sel.value : '(niet ingevuld)'}\n`; const other = document.querySelector(`[name="${q.name}_other"]`); if (other && other.value.trim()) text += `  Toelichting: ${other.value}\n`; }
+      else if (q.type === 'slider') { const el = document.querySelector(`[name="${q.name}"]`); text += `  Score: ${el ? el.value : '?'}/10\n`; if (q.hasTextarea) { const ta = document.querySelector(`[name="${q.textareaName}"]`); if (ta && ta.value.trim()) text += `  Toelichting: ${ta.value}\n`; } }
+      else { const el = document.querySelector(`[name="${q.name}"]`); text += `  Antwoord: ${el && el.value.trim() ? el.value : '(niet ingevuld)'}\n`; }
+    });
+    text += '\n';
+  });
+  navigator.clipboard.writeText(text).then(() => showToast('Antwoorden gekopieerd naar klembord'));
+}
+
+function printPDF() { expandAll(); setTimeout(() => window.print(), 300); }
+function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2500); }
+
+load();
+updateProgress();
+</script>
+<!-- ═══ VISUAL ENHANCEMENT SCRIPTS ═══ -->
+<script>
+(function() {
+    // Scroll reveal observer
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // Nav scroll effect
+    const nav = document.querySelector('nav') || document.querySelector('.nav');
+    if (nav) {
+        let lastScroll = 0;
+        window.addEventListener('scroll', () => {
+            const scrollY = window.scrollY;
+            nav.classList.toggle('scrolled', scrollY > 50);
+            lastScroll = scrollY;
+        }, { passive: true });
+    }
+
+    // Counter animation for stat numbers
+    function animateCounter(el) {
+        const text = el.textContent.trim();
+        const target = parseInt(text.replace(/[^0-9]/g, ''));
+        if (isNaN(target) || target === 0) return;
+        const suffix = text.replace(/[0-9]/g, '');
+        const duration = 1800;
+        const startTime = performance.now();
+        el.textContent = '0' + suffix;
+
+        function update(currentTime) {
+            const elapsed = currentTime - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            el.textContent = Math.round(target * eased) + suffix;
+            if (progress < 1) requestAnimationFrame(update);
+        }
+        requestAnimationFrame(update);
+    }
+
+    const counterObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting && !entry.target.dataset.animated) {
+                entry.target.dataset.animated = 'true';
+                animateCounter(entry.target);
+            }
+        });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('.stat-num, .gold-stat, .counter-animate, [data-counter]').forEach(el => counterObserver.observe(el));
+
+    // Parallax on hero background
+    const heroBg = document.querySelector('.hero-bg img');
+    if (heroBg) {
+        window.addEventListener('scroll', () => {
+            const scrolled = window.scrollY;
+            if (scrolled < window.innerHeight) {
+                heroBg.style.transform = 'scale(1.1) translateY(' + (scrolled * 0.15) + 'px)';
+            }
+        }, { passive: true });
+    }
+
+    // Smooth FAQ accordion
+    document.querySelectorAll('details').forEach(detail => {
+        detail.addEventListener('toggle', () => {
+            if (detail.open) {
+                const content = detail.querySelector('p, div:not(summary)');
+                if (content) {
+                    content.style.maxHeight = '0';
+                    content.style.overflow = 'hidden';
+                    content.style.transition = 'max-height 0.4s ease';
+                    requestAnimationFrame(() => {
+                        content.style.maxHeight = content.scrollHeight + 'px';
+                    });
+                }
+            }
+        });
+    });
+})();
+</script>
+
+<!-- Advocom Chatbot -->
+<div id="advocom-bot">
+  <div id="bot-trigger" onclick="document.getElementById('bot-window').classList.toggle('bot-open')" style="position:fixed;bottom:24px;right:24px;z-index:999;cursor:pointer;">
+    <div style="width:64px;height:64px;border-radius:50%;background:var(--primary,#1B3A5C);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 24px rgba(27,58,92,0.35);transition:transform .2s;">
+      <svg width="36" height="36" viewBox="0 0 100 100" fill="none">
+        <!-- Grappig advocaatje icoon -->
+        <circle cx="50" cy="35" r="18" fill="#F8F6F3"/>
+        <circle cx="43" cy="32" r="3" fill="#1B3A5C"/>
+        <circle cx="57" cy="32" r="3" fill="#1B3A5C"/>
+        <path d="M42 40 Q50 48 58 40" stroke="#1B3A5C" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <!-- Brilletje -->
+        <circle cx="43" cy="32" r="6" stroke="#1B3A5C" stroke-width="1.5" fill="none"/>
+        <circle cx="57" cy="32" r="6" stroke="#1B3A5C" stroke-width="1.5" fill="none"/>
+        <line x1="49" y1="32" x2="51" y2="32" stroke="#1B3A5C" stroke-width="1.5"/>
+        <!-- Toga/pak -->
+        <path d="M30 75 Q30 55 50 52 Q70 55 70 75" fill="#1B3A5C"/>
+        <path d="M44 52 L50 65 L56 52" fill="white"/>
+        <!-- Bef (advocaten-bef) -->
+        <rect x="46" y="52" width="8" height="8" rx="1" fill="white"/>
+      </svg>
+    </div>
+    <div style="position:absolute;top:-8px;right:-4px;background:#e74c3c;color:white;font-size:11px;font-weight:700;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;">1</div>
+  </div>
+  
+  <div id="bot-window" style="position:fixed;bottom:100px;right:24px;width:380px;max-width:calc(100vw - 48px);z-index:998;border-radius:16px;overflow:hidden;box-shadow:0 12px 48px rgba(0,0,0,0.18);display:none;font-family:'Inter',-apple-system,sans-serif;">
+    <!-- Header -->
+    <div style="background:linear-gradient(135deg,#1B3A5C 0%,#7e313f 100%);padding:20px;color:white;">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div style="width:40px;height:40px;background:rgba(255,255,255,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;">
+          <svg width="24" height="24" viewBox="0 0 100 100" fill="none"><circle cx="50" cy="35" r="18" fill="#F8F6F3"/><circle cx="43" cy="32" r="3" fill="white"/><circle cx="57" cy="32" r="3" fill="white"/><path d="M42 40 Q50 48 58 40" stroke="white" stroke-width="2.5" fill="none"/><circle cx="43" cy="32" r="6" stroke="white" stroke-width="1.5" fill="none"/><circle cx="57" cy="32" r="6" stroke="white" stroke-width="1.5" fill="none"/><path d="M30 75 Q30 55 50 52 Q70 55 70 75" fill="rgba(255,255,255,0.3)"/></svg>
+        </div>
+        <div>
+          <div style="font-weight:600;font-size:15px;">Advocom Assistant</div>
+          <div style="font-size:12px;opacity:0.7;">&#9679; Online &#8212; antwoordt direct</div>
+        </div>
+      </div>
+      <div onclick="document.getElementById('bot-window').classList.remove('bot-open')" style="position:absolute;top:16px;right:16px;cursor:pointer;opacity:0.7;font-size:20px;">&#10005;</div>
+    </div>
+    
+    <!-- Chat berichten -->
+    <div style="background:white;padding:16px;max-height:320px;overflow-y:auto;">
+      <div style="display:flex;gap:8px;margin-bottom:16px;">
+        <div style="width:28px;height:28px;border-radius:50%;background:#1B3A5C;flex-shrink:0;display:flex;align-items:center;justify-content:center;">
+          <svg width="16" height="16" viewBox="0 0 100 100" fill="none"><circle cx="50" cy="35" r="18" fill="#F8F6F3"/><path d="M30 75 Q30 55 50 52 Q70 55 70 75" fill="rgba(255,255,255,0.3)"/></svg>
+        </div>
+        <div style="background:#F0EDE8;padding:12px 16px;border-radius:4px 16px 16px 16px;max-width:260px;font-size:14px;line-height:1.5;">
+          Hallo! Ik ben de digitale assistent van Advocom. Waarmee kan ik u helpen?
+        </div>
+      </div>
+      
+      <!-- Quick action knoppen -->
+      <div style="display:flex;flex-direction:column;gap:8px;margin-left:36px;">
+        <a href="#contact" onclick="this.parentElement.innerHTML='<div style=\'background:#F0EDE8;padding:12px 16px;border-radius:16px;font-size:14px;\'>Ik stuur een terugbelverzoek door. Een advocaat belt u binnen 4 uur terug.</div>'" style="display:flex;align-items:center;gap:10px;padding:12px 16px;background:white;border:1px solid #E0DCD8;border-radius:12px;text-decoration:none;color:#2D2D2D;font-size:13px;transition:border-color .2s,background .2s;cursor:pointer;">
+          <span style="font-size:18px;">&#128222;</span> Laat mij terugbellen
+        </a>
+        <a href="#afspraak" style="display:flex;align-items:center;gap:10px;padding:12px 16px;background:white;border:1px solid #E0DCD8;border-radius:12px;text-decoration:none;color:#2D2D2D;font-size:13px;cursor:pointer;">
+          <span style="font-size:18px;">&#128197;</span> Maak een afspraak
+        </a>
+        <a href="#videoconsult" style="display:flex;align-items:center;gap:10px;padding:12px 16px;background:white;border:1px solid #E0DCD8;border-radius:12px;text-decoration:none;color:#2D2D2D;font-size:13px;cursor:pointer;">
+          <span style="font-size:18px;">&#128249;</span> Plan een videoconsult
+        </a>
+        <a href="#" style="display:flex;align-items:center;gap:10px;padding:12px 16px;background:white;border:1px solid #E0DCD8;border-radius:12px;text-decoration:none;color:#2D2D2D;font-size:13px;cursor:pointer;">
+          <span style="font-size:18px;">&#128193;</span> Mijn dossier bekijken
+        </a>
+        <a href="#" style="display:flex;align-items:center;gap:10px;padding:12px 16px;background:white;border:1px solid #E0DCD8;border-radius:12px;text-decoration:none;color:#2D2D2D;font-size:13px;cursor:pointer;">
+          <span style="font-size:18px;">&#10067;</span> Ik heb een juridische vraag
+        </a>
+        <a href="#" style="display:flex;align-items:center;gap:10px;padding:12px 16px;background:white;border:1px solid #E0DCD8;border-radius:12px;text-decoration:none;color:#2D2D2D;font-size:13px;cursor:pointer;">
+          <span style="font-size:18px;">&#128269;</span> Check mijn rechtsbijstandverzekering
+        </a>
+      </div>
+    </div>
+    
+    <!-- Input veld -->
+    <div style="background:white;padding:12px 16px;border-top:1px solid #E0DCD8;display:flex;gap:8px;">
+      <input type="text" placeholder="Typ uw vraag..." style="flex:1;padding:10px 14px;border:1px solid #E0DCD8;border-radius:24px;font-size:14px;font-family:'Inter',sans-serif;outline:none;">
+      <button style="background:#7e313f;color:white;border:none;width:40px;height:40px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;">&#8594;</button>
+    </div>
+  </div>
+</div>
+<style>
+#bot-trigger:hover div:first-child{transform:scale(1.08);}
+#bot-window.bot-open{display:block!important;animation:botSlideUp .3s ease;}
+@keyframes botSlideUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+@media(max-width:480px){#bot-window{bottom:0!important;right:0!important;width:100vw!important;max-width:100vw!important;border-radius:16px 16px 0 0!important;max-height:80vh;}}
+</style>
+
+<!-- Advocom Chatbot -->
+<div class="chatbot" style="position:fixed;bottom:24px;right:24px;z-index:999;">
+  <div class="chatbot-bubble" onclick="document.querySelector('.chatbot-window').classList.toggle('open')" style="background:var(--bordeaux,#7e313f);color:white;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 20px rgba(126,49,63,0.4);font-size:24px;transition:transform .2s;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">&#x1F4AC;</div>
+  <div class="chatbot-window" style="display:none;position:absolute;bottom:70px;right:0;width:380px;max-height:520px;background:white;border-radius:16px;box-shadow:0 8px 40px rgba(0,0,0,0.18);overflow:hidden;animation:chatSlideUp .3s ease;">
+    <div style="background:var(--primary,#1B3A5C);color:white;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;">
+      <div><h4 style="font-family:'Playfair Display',serif;margin:0;font-size:1.1rem;">Advocom Assistant</h4><p style="font-size:13px;opacity:0.8;margin:4px 0 0;">Waarmee kunnen wij u helpen?</p></div>
+      <span onclick="document.querySelector('.chatbot-window').classList.remove('open')" style="cursor:pointer;font-size:20px;opacity:0.7;">&#10005;</span>
+    </div>
+    <div style="padding:16px;max-height:340px;overflow-y:auto;">
+      <div style="background:var(--cream,#F8F6F3);padding:12px 16px;border-radius:12px;margin-bottom:16px;font-size:14px;line-height:1.5;">
+        Welkom bij Advocom! Ik help u graag verder. Kies een optie of stel uw vraag.
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <a href="#afspraak" onclick="document.querySelector('.chatbot-window').classList.remove('open')" style="display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--cream,#F8F6F3);border:1px solid var(--border,#e0ddd8);border-radius:10px;text-decoration:none;color:var(--text,#2D2D2D);font-size:14px;transition:border-color .2s;" onmouseover="this.style.borderColor='var(--bordeaux,#7e313f)'" onmouseout="this.style.borderColor='var(--border,#e0ddd8)'">&#x1F4DE; Laat ons u terugbellen</a>
+        <a href="#videoconsult" onclick="document.querySelector('.chatbot-window').classList.remove('open')" style="display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--cream,#F8F6F3);border:1px solid var(--border,#e0ddd8);border-radius:10px;text-decoration:none;color:var(--text,#2D2D2D);font-size:14px;transition:border-color .2s;" onmouseover="this.style.borderColor='var(--bordeaux,#7e313f)'" onmouseout="this.style.borderColor='var(--border,#e0ddd8)'">&#x1F4F9; Plan een videoconsult</a>
+        <a href="#afspraak" onclick="document.querySelector('.chatbot-window').classList.remove('open')" style="display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--cream,#F8F6F3);border:1px solid var(--border,#e0ddd8);border-radius:10px;text-decoration:none;color:var(--text,#2D2D2D);font-size:14px;transition:border-color .2s;" onmouseover="this.style.borderColor='var(--bordeaux,#7e313f)'" onmouseout="this.style.borderColor='var(--border,#e0ddd8)'">&#x1F4C5; Maak een afspraak</a>
+        <a href="mijn_dossier_advocom.html" style="display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--cream,#F8F6F3);border:1px solid var(--border,#e0ddd8);border-radius:10px;text-decoration:none;color:var(--text,#2D2D2D);font-size:14px;transition:border-color .2s;" onmouseover="this.style.borderColor='var(--bordeaux,#7e313f)'" onmouseout="this.style.borderColor='var(--border,#e0ddd8)'">&#x1F4C1; Mijn dossier bekijken</a>
+        <a href="#contact" onclick="document.querySelector('.chatbot-window').classList.remove('open')" style="display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--cream,#F8F6F3);border:1px solid var(--border,#e0ddd8);border-radius:10px;text-decoration:none;color:var(--text,#2D2D2D);font-size:14px;transition:border-color .2s;" onmouseover="this.style.borderColor='var(--bordeaux,#7e313f)'" onmouseout="this.style.borderColor='var(--border,#e0ddd8)'">&#x2753; Ik heb een juridische vraag</a>
+      </div>
+    </div>
+    <div style="padding:12px 16px;border-top:1px solid var(--border,#e0ddd8);display:flex;gap:8px;">
+      <input type="text" placeholder="Typ uw vraag..." style="flex:1;padding:10px 14px;border:1px solid var(--border,#e0ddd8);border-radius:8px;font-size:14px;font-family:'Inter',sans-serif;outline:none;" onfocus="this.style.borderColor='var(--bordeaux,#7e313f)'" onblur="this.style.borderColor='var(--border,#e0ddd8)'">
+      <button style="background:var(--bordeaux,#7e313f);color:white;border:none;padding:10px 16px;border-radius:8px;cursor:pointer;font-size:16px;transition:background .2s;" onmouseover="this.style.background='#9a4555'" onmouseout="this.style.background='var(--bordeaux,#7e313f)'">&rarr;</button>
+    </div>
+  </div>
+</div>
+<style>
+.chatbot-window.open{display:block!important;}
+@keyframes chatSlideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:480px){.chatbot-window{width:calc(100vw - 48px)!important;right:0!important;}}
+</style>
+
+</body>
+</html>
